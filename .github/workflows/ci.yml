@@ -19,7 +19,8 @@ jobs:
 
       - name: Install test dependencies
         run: |
-          pip install --no-cache-dir pytest fastapi uvicorn pydantic-settings pymupdf qdrant-client httpx prometheus-client redis python-multipart numpy
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir pytest fastapi uvicorn pydantic-settings pymupdf qdrant-client httpx prometheus-client redis python-multipart numpy sentence-transformers
 
       - name: Run unit tests
         run: python -m pytest tests/unit/ -v
