@@ -1,0 +1,85 @@
+{
+  "title": "RAGOps Insurance Platform Overview",
+  "uid": "ragops-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "1. Overall System Health (up)",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 4},
+      "targets": [{"expr": "up", "legendFormat": "{{job}}"}]
+    },
+    {
+      "id": 2,
+      "title": "2. API Throughput (req/s) & Error Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 4},
+      "targets": [
+        {"expr": "sum(rate(gateway_requests_total[1m]))", "legendFormat": "Total RPS"},
+        {"expr": "sum(rate(gateway_requests_total{status=\"error\"}[1m]))", "legendFormat": "Error RPS"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "2b. End-to-End Latency (P50 / P95 / P99)",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 4},
+      "targets": [
+        {"expr": "histogram_quantile(0.50, sum(rate(gateway_e2e_latency_seconds_bucket[5m])) by (le))", "legendFormat": "P50"},
+        {"expr": "histogram_quantile(0.95, sum(rate(gateway_e2e_latency_seconds_bucket[5m])) by (le))", "legendFormat": "P95"},
+        {"expr": "histogram_quantile(0.99, sum(rate(gateway_e2e_latency_seconds_bucket[5m])) by (le))", "legendFormat": "P99"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "3. Service-Level Latency (Embedding / Retrieval / Generation)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 6},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(gateway_stage_latency_seconds_bucket[5m])) by (le, stage))", "legendFormat": "P95 {{stage}}"}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "4. Resource Utilization (Process CPU & Memory)",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 6},
+      "targets": [
+        {"expr": "rate(process_cpu_seconds_total[1m])", "legendFormat": "CPU {{job}}"},
+        {"expr": "process_resident_memory_bytes / 1024 / 1024", "legendFormat": "Mem MB {{job}}"}
+      ]
+    },
+    {
+      "id": 6,
+      "title": "5. Ingestion Performance (Chunks/sec)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 10, "w": 8, "h": 5},
+      "targets": [
+        {"expr": "ingestion_throughput_chunks_per_sec", "legendFormat": "Chunks/sec"},
+        {"expr": "rate(ingestion_chunks_total[5m])", "legendFormat": "Indexed rate"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "6. LLM Usage (Tokens) & Estimated Cost (USD)",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 10, "w": 8, "h": 5},
+      "targets": [
+        {"expr": "sum(rate(generation_tokens_total[5m])) by (type)", "legendFormat": "Tokens {{type}}"},
+        {"expr": "generation_cost_usd_total", "legendFormat": "Total Cost USD"}
+      ]
+    },
+    {
+      "id": 8,
+      "title": "7. Qdrant Performance (Query Latency)",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 10, "w": 8, "h": 5},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum(rate(retrieval_qdrant_latency_seconds_bucket[5m])) by (le))", "legendFormat": "Qdrant P95 Latency"}
+      ]
+    }
+  ]
+}

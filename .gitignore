@@ -1,0 +1,28 @@
+# Environment variables
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data & Volumes
+qdrant_storage/
+prometheus_data/
+grafana_data/
+loki_data/
+*.log
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

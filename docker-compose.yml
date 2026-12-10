@@ -1,0 +1,251 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    container_name: ragops-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/6333 && printf \"GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: ragops-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  embedding:
+    build:
+      context: ./services/embedding
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      - EMBEDDING_DIMENSION=${EMBEDDING_DIMENSION:-384}
+    expose:
+      - "8001"
+    deploy:
+      replicas: ${EMBEDDING_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 2G
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health')\""]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  retrieval:
+    build:
+      context: ./services/retrieval
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    expose:
+      - "8002"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    deploy:
+      replicas: ${RETRIEVAL_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8002/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  generation:
+    build:
+      context: ./services/generation
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "8003"
+    deploy:
+      replicas: ${GENERATION_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8003/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  ingestion:
+    build:
+      context: ./services/ingestion
+    container_name: ragops-ingestion
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - EMBEDDING_SERVICE_URL=http://embedding:8001
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./datasets/policies:/data/policies:ro
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      embedding:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8004/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  api_gateway:
+    build:
+      context: ./services/api_gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - EMBEDDING_SERVICE_URL=http://embedding:8001
+      - RETRIEVAL_SERVICE_URL=http://retrieval:8002
+      - GENERATION_SERVICE_URL=http://generation:8003
+    ports:
+      - "8000:8000"
+    depends_on:
+      embedding:
+        condition: service_healthy
+      retrieval:
+        condition: service_healthy
+      generation:
+        condition: service_healthy
+    deploy:
+      replicas: ${GATEWAY_REPLICAS:-1}
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ragops-net
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: ragops-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    networks:
+      - ragops-net
+
+  loki:
+    image: grafana/loki:3.2.1
+    container_name: ragops-loki
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./infrastructure/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - ragops-net
+
+  promtail:
+    image: grafana/promtail:3.2.1
+    container_name: ragops-promtail
+    restart: unless-stopped
+    volumes:
+      - ./infrastructure/loki/promtail-config.yml:/etc/promtail/config.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+    networks:
+      - ragops-net
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: ragops-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - ragops-net
+
+volumes:
+  qdrant_storage:
+  redis_data:
+  prometheus_data:
+  loki_data:
+  grafana_data:
+
+networks:
+  ragops-net:
+    driver: bridge

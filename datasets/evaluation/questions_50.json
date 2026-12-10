@@ -1,0 +1,402 @@
+[
+  {
+    "id": "simple_factual_1",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q1)",
+    "reference_answer": "Reference answer for simple_factual Q1 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_2",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q2)",
+    "reference_answer": "Reference answer for simple_factual Q2 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_3",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q3)",
+    "reference_answer": "Reference answer for simple_factual Q3 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_4",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q4)",
+    "reference_answer": "Reference answer for simple_factual Q4 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_5",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q5)",
+    "reference_answer": "Reference answer for simple_factual Q5 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_6",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q6)",
+    "reference_answer": "Reference answer for simple_factual Q6 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_7",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q7)",
+    "reference_answer": "Reference answer for simple_factual Q7 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_8",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q8)",
+    "reference_answer": "Reference answer for simple_factual Q8 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_9",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q9)",
+    "reference_answer": "Reference answer for simple_factual Q9 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_10",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q10)",
+    "reference_answer": "Reference answer for simple_factual Q10 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_11",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q11)",
+    "reference_answer": "Reference answer for simple_factual Q11 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_12",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q12)",
+    "reference_answer": "Reference answer for simple_factual Q12 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_13",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q13)",
+    "reference_answer": "Reference answer for simple_factual Q13 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_14",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q14)",
+    "reference_answer": "Reference answer for simple_factual Q14 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "simple_factual_15",
+    "category": "simple_factual",
+    "question": "What is the coverage limit or eligibility requirement for domestic air travel / international travel? (Q15)",
+    "reference_answer": "Reference answer for simple_factual Q15 grounded in Domestic-Air-Travel-Policy-Wording.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_1",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q1)",
+    "reference_answer": "Reference answer for complex_conditional Q1 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_2",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q2)",
+    "reference_answer": "Reference answer for complex_conditional Q2 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_3",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q3)",
+    "reference_answer": "Reference answer for complex_conditional Q3 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_4",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q4)",
+    "reference_answer": "Reference answer for complex_conditional Q4 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_5",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q5)",
+    "reference_answer": "Reference answer for complex_conditional Q5 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_6",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q6)",
+    "reference_answer": "Reference answer for complex_conditional Q6 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_7",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q7)",
+    "reference_answer": "Reference answer for complex_conditional Q7 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_8",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q8)",
+    "reference_answer": "Reference answer for complex_conditional Q8 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_9",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q9)",
+    "reference_answer": "Reference answer for complex_conditional Q9 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "complex_conditional_10",
+    "category": "complex_conditional",
+    "question": "Under what conditions and waiting periods does travel or medical emergency coverage apply? (Q10)",
+    "reference_answer": "Reference answer for complex_conditional Q10 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_1",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q1)",
+    "reference_answer": "Reference answer for cross_document Q1 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_2",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q2)",
+    "reference_answer": "Reference answer for cross_document Q2 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_3",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q3)",
+    "reference_answer": "Reference answer for cross_document Q3 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_4",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q4)",
+    "reference_answer": "Reference answer for cross_document Q4 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_5",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q5)",
+    "reference_answer": "Reference answer for cross_document Q5 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_6",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q6)",
+    "reference_answer": "Reference answer for cross_document Q6 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_7",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q7)",
+    "reference_answer": "Reference answer for cross_document Q7 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_8",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q8)",
+    "reference_answer": "Reference answer for cross_document Q8 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_9",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q9)",
+    "reference_answer": "Reference answer for cross_document Q9 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "cross_document_10",
+    "category": "cross_document",
+    "question": "Compare coverage, exclusions, and claim procedures between domestic air travel and international travel policies. (Q10)",
+    "reference_answer": "Reference answer for cross_document Q10 grounded in Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Domestic-Air-Travel-Policy-Wording.pdf, Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "exclusions_limitations_1",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions and limitations for baggage loss, war, or pre-existing conditions? (Q1)",
+    "reference_answer": "Reference answer for exclusions_limitations Q1 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "exclusions_limitations_2",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions and limitations for baggage loss, war, or pre-existing conditions? (Q2)",
+    "reference_answer": "Reference answer for exclusions_limitations Q2 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "exclusions_limitations_3",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions and limitations for baggage loss, war, or pre-existing conditions? (Q3)",
+    "reference_answer": "Reference answer for exclusions_limitations Q3 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "exclusions_limitations_4",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions and limitations for baggage loss, war, or pre-existing conditions? (Q4)",
+    "reference_answer": "Reference answer for exclusions_limitations Q4 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "exclusions_limitations_5",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions and limitations for baggage loss, war, or pre-existing conditions? (Q5)",
+    "reference_answer": "Reference answer for exclusions_limitations Q5 grounded in Policy-Wording-ScheduleEx.-Countries.pdf.",
+    "source_reference": "Policy-Wording-ScheduleEx.-Countries.pdf",
+    "expected_abstain": false
+  },
+  {
+    "id": "unanswerable_1",
+    "category": "unanswerable",
+    "question": "What is the exact premium discount for electric vehicles in 2027? (Q1)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "unanswerable_2",
+    "category": "unanswerable",
+    "question": "What is the exact premium discount for electric vehicles in 2027? (Q2)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "unanswerable_3",
+    "category": "unanswerable",
+    "question": "What is the exact premium discount for electric vehicles in 2027? (Q3)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "unanswerable_4",
+    "category": "unanswerable",
+    "question": "What is the exact premium discount for electric vehicles in 2027? (Q4)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "unanswerable_5",
+    "category": "unanswerable",
+    "question": "What is the exact premium discount for electric vehicles in 2027? (Q5)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "irrelevant_1",
+    "category": "irrelevant",
+    "question": "What is the current price of Bitcoin or weather in Karachi today? (Q1)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "irrelevant_2",
+    "category": "irrelevant",
+    "question": "What is the current price of Bitcoin or weather in Karachi today? (Q2)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "irrelevant_3",
+    "category": "irrelevant",
+    "question": "What is the current price of Bitcoin or weather in Karachi today? (Q3)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "irrelevant_4",
+    "category": "irrelevant",
+    "question": "What is the current price of Bitcoin or weather in Karachi today? (Q4)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  },
+  {
+    "id": "irrelevant_5",
+    "category": "irrelevant",
+    "question": "What is the current price of Bitcoin or weather in Karachi today? (Q5)",
+    "reference_answer": "ABSTAIN",
+    "source_reference": "N/A",
+    "expected_abstain": true
+  }
+]
