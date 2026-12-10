@@ -43,6 +43,8 @@ services:
       - EMBEDDING_DIMENSION=${EMBEDDING_DIMENSION:-384}
     expose:
       - "8001"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
     deploy:
       replicas: ${EMBEDDING_REPLICAS:-1}
       resources:
@@ -54,6 +56,7 @@ services:
       interval: 20s
       timeout: 5s
       retries: 5
+      start_period: 180s
     networks:
       - ragops-net
 
@@ -229,6 +232,8 @@ services:
     environment:
       - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
     volumes:
       - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards:ro
@@ -265,6 +270,7 @@ services:
 volumes:
   qdrant_storage:
   redis_data:
+  hf_cache:
   prometheus_data:
   loki_data:
   grafana_data:
