@@ -50,6 +50,20 @@ class RetrieveRequest(BaseModel):
     top_k: int = Field(default=settings.top_k, ge=1, le=50)
     score_threshold: float = Field(default=settings.similarity_threshold, ge=0.0, le=1.0)
     query_text: str | None = None
+    rerank: bool = Field(default=settings.rerank_enabled)
+
+
+def hybrid_rerank(chunks: List[Dict[str, Any]], query_text: str | None) -> List[Dict[str, Any]]:
+    if not query_text or not chunks:
+        return chunks
+    q_tokens = set(query_text.lower().split())
+    if not q_tokens:
+        return chunks
+    for c in chunks:
+        doc_tokens = set(c.get("text", "").lower().split())
+        lexical = len(q_tokens & doc_tokens) / max(len(q_tokens), 1)
+        c["hybrid_score"] = round(0.8 * c["score"] + 0.2 * lexical, 4)
+    return sorted(chunks, key=lambda x: x.get("hybrid_score", x["score"]), reverse=True)
 
 
 @app.get("/health")
@@ -113,6 +127,9 @@ def retrieve(
                     "text": payload.get("text", ""),
                 }
             )
+
+        if req.rerank:
+            chunks = hybrid_rerank(chunks, req.query_text)
 
         abstain = len(chunks) == 0
         if abstain:

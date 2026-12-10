@@ -239,6 +239,29 @@ services:
     networks:
       - ragops-net
 
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: ragops-rabbitmq
+    profiles: ["bonus"]
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - ragops-net
+
+  tempo:
+    image: grafana/tempo:2.6.1
+    container_name: ragops-tempo
+    profiles: ["bonus"]
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./infrastructure/tempo/tempo.yml:/etc/tempo.yaml:ro
+    ports:
+      - "3200:3200"
+      - "4318:4318"
+    networks:
+      - ragops-net
+
 volumes:
   qdrant_storage:
   redis_data:

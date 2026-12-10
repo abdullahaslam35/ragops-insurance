@@ -1,0 +1,37 @@
+name: RAGOps CI & Quality Regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: |
+          pip install --no-cache-dir pytest fastapi uvicorn pydantic-settings pymupdf qdrant-client httpx prometheus-client redis python-multipart numpy
+
+      - name: Run unit tests
+        run: python -m pytest tests/unit/ -v
+
+      - name: Run reliability & fault-tolerance tests
+        run: python -m pytest tests/reliability/ -v
+
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+
+      - name: Validate 50-question evaluation dataset distribution
+        run: |
+          python -c "import json, collections; qs=json.load(open('datasets/evaluation/questions_50.json')); c=collections.Counter(q['category'] for q in qs); assert len(qs)==50 and c['simple_factual']==15 and c['complex_conditional']==10 and c['cross_document']==10 and c['exclusions_limitations']==5 and c['unanswerable']==5 and c['irrelevant']==5, c; print('Dataset OK:', dict(c))"

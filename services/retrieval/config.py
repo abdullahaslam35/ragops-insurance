@@ -8,6 +8,7 @@ class RetrievalSettings(BaseSettings):
     qdrant_collection: str = "insurance_policies"
     top_k: int = 5
     similarity_threshold: float = 0.35
+    rerank_enabled: bool = False
     redis_enabled: bool = True
     redis_host: str = "redis"
     redis_port: int = 6379
